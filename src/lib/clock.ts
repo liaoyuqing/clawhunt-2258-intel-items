@@ -3,7 +3,9 @@
  * reproducible. When the page is wired to a real backend, replace
  * `todayKey()` with the server date (the contract is a YYYY-MM-DD string).
  */
-export const DEMO_TODAY = '2026-12-01';
+/** Overridable from the build environment (VITE_DEMO_TODAY), so the demo date is
+ * configuration rather than a constant baked into source. */
+export const DEMO_TODAY = (import.meta.env.VITE_DEMO_TODAY as string | undefined) || '2026-12-01';
 
 export const URGENT_DAYS = 7;
 
