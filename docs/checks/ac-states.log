@@ -1,0 +1,18 @@
+AC1｜分栏「待核对」徽标数量｜9｜9｜docs/checks/shots/tab-pending-check.png
+AC1｜分栏「待核对」列表行数｜9｜9｜docs/checks/shots/tab-pending-check.png
+AC1｜分栏「待审批」徽标数量｜5｜5｜docs/checks/shots/tab-pending-approve.png
+AC1｜分栏「待审批」列表行数｜5｜5｜docs/checks/shots/tab-pending-approve.png
+AC1｜分栏「已通过」徽标数量｜4｜4｜docs/checks/shots/tab-approved.png
+AC1｜分栏「已通过」列表行数｜4｜4｜docs/checks/shots/tab-approved.png
+AC1｜分栏「已发布」徽标数量｜26｜26｜docs/checks/shots/tab-published.png
+AC1｜分栏「已发布」列表行数｜20｜20｜docs/checks/shots/tab-published.png
+AC1｜分栏「已过期」徽标数量｜3｜3｜docs/checks/shots/tab-expired.png
+AC1｜分栏「已过期」列表行数｜3｜3｜docs/checks/shots/tab-expired.png
+AC1｜分栏「加工失败」徽标数量｜4｜4｜docs/checks/shots/tab-failed.png
+AC1｜分栏「加工失败」列表行数｜4｜4｜docs/checks/shots/tab-failed.png
+AC1｜分栏「已丢弃」徽标数量｜6｜6｜docs/checks/shots/tab-discarded.png
+AC1｜分栏「已丢弃」列表行数｜6｜6｜docs/checks/shots/tab-discarded.png
+AC2｜已他人领取条目按钮 disabled 数量｜3｜3｜docs/checks/shots/claim-locked.png
+AC2｜置灰行同时显示领取人｜3｜3｜docs/checks/shots/claim-locked.png
+AC4｜已丢弃条目显示中文原因数量｜6｜6｜docs/checks/shots/discard-reasons.png
+AC4｜原因列出现英文枚举的数量｜0｜0｜docs/checks/shots/discard-reasons.png

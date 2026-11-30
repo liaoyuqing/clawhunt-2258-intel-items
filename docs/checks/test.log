@@ -1,0 +1,31 @@
+### vitest run
+
+ RUN  v3.2.7 <repo>
+
+ ✓ tests/discard-reason.spec.tsx (4 tests) 702ms
+   ✓ AC4 已丢弃栏显示中文丢弃原因 > 已丢弃栏每条都渲染中文原因，且不出现英文枚举原串  416ms
+ ✓ tests/deadline-7d.spec.tsx (6 tests) 799ms
+   ✓ 截止倒计时与高相关标记 > 7 天倒计时的行带橙色样式，8 天的行不带  432ms
+ ✓ tests/rerun.spec.tsx (3 tests) 1412ms
+   ✓ 加工失败栏与重跑 > 失败栏每条显示失败步骤与「重跑」按钮  404ms
+   ✓ 加工失败栏与重跑 > 点击重跑只调用一次，成功后该条离开失败栏，跨栏数量同步  641ms
+   ✓ 加工失败栏与重跑 > 重跑按钮加载中不可重复提交  366ms
+ ✓ tests/claim-lock.spec.tsx (5 tests) 1952ms
+   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 已被他人领取的条目按钮置灰，并显示领取人姓名  430ms
+   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 未被领取的条目按钮可用，点击后变成「你正在核对」  691ms
+   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 并发领取冲突（409）时提示已被他人领取并刷新领取人  397ms
+ ✓ tests/tabs-counts.spec.tsx (5 tests) 2510ms
+   ✓ AC1 七个状态分栏与数量 > 渲染 7 个分栏，中文标签顺序固定  599ms
+   ✓ AC1 七个状态分栏与数量 > 每栏 badge 数量等于 mock 中该状态的条目数  308ms
+   ✓ AC1 七个状态分栏与数量 > 逐栏切换后列表行数等于该栏数量（单页上限 20）  1126ms
+ ✓ tests/url-filters.spec.tsx (7 tests) 3469ms
+   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 4 个筛选控件写入 URL，参数名与值精确  1481ms
+   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 刷新（重新挂载同一 URL）后筛选控件与结果一致  681ms
+   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 关键词检索标题与摘要，并写入 q 参数  430ms
+
+ Test Files  6 passed (6)
+      Tests  30 passed (30)
+   Start at  22:11:38
+   Duration  33.33s (transform 10.32s, setup 3.43s, collect 135.40s, tests 10.84s, environment 9.40s, prepare 1.23s)
+
+EXIT=0

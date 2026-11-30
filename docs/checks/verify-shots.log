@@ -1,0 +1,11 @@
+OK tab-pending-check.png 3000x2606 bytes=750431
+OK tab-pending-approve.png 3000x1900 bytes=414886
+OK tab-approved.png 3000x1900 bytes=366218
+OK tab-published.png 3000x4696 bytes=1354846
+OK tab-expired.png 3000x1900 bytes=306134
+OK tab-failed.png 3000x1900 bytes=379054
+OK tab-discarded.png 3000x2036 bytes=490104
+OK claim-locked.png 3000x2606 bytes=750431
+OK discard-reasons.png 3000x2036 bytes=490104
+PNG_COUNT 9 expected=9
+RESULT PASS

@@ -1,0 +1,685 @@
+{
+  "previewPort": "4318",
+  "generatedAt": "2026-11-30T14:20:39.479Z",
+  "tabs": [
+    {
+      "status": "pending_check",
+      "label": "待核对",
+      "badge": 9,
+      "renderedRows": 9,
+      "shot": "docs/checks/shots/tab-pending-check.png",
+      "rows": [
+        {
+          "title": "关于组织澜川园区文化创意企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "2,263",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省数字商贸企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "1,982",
+          "claimer": "分析员·沐",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": true,
+          "claimOwner": "已被 分析员·沐 领取"
+        },
+        {
+          "title": "关于组织白鹭湾园区文化创意企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "1,958",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省数字商贸企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "273",
+          "claimer": "分析员·岩",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": true,
+          "claimOwner": "已被 分析员·岩 领取"
+        },
+        {
+          "title": "关于组织岭南省数字商贸企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "2,282",
+          "claimer": "分析员·岚",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": "你正在核对"
+        },
+        {
+          "title": "关于组织雁栖园区文化创意企业申报绿色低碳专项（2026 年第 4 批）的通知",
+          "members": "200",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区文化创意企业申报税收优惠专项（2026 年第 4 批）的通知",
+          "members": "1,822",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省数字商贸企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "1,450",
+          "claimer": "分析员·岑",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": true,
+          "claimOwner": "已被 分析员·岑 领取"
+        },
+        {
+          "title": "关于组织江东省数字商贸企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "1,917",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "status": "pending_approve",
+      "label": "待审批",
+      "badge": 5,
+      "renderedRows": 5,
+      "shot": "docs/checks/shots/tab-pending-approve.png",
+      "rows": [
+        {
+          "title": "关于组织全国文化创意企业申报产业扶持专项（2026 年第 1 批）的通知",
+          "members": "1,495",
+          "claimer": "分析员·沐",
+          "status": "待审批",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织南岭市数字商贸企业申报产业扶持专项（2026 年第 3 批）的通知",
+          "members": "141",
+          "claimer": "—",
+          "status": "待审批",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澄江市数字商贸企业申报人才引进专项（2026 年第 3 批）的通知",
+          "members": "629",
+          "claimer": "—",
+          "status": "待审批",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织青禾市数字商贸企业申报金融支持专项（2026 年第 3 批）的通知",
+          "members": "1,518",
+          "claimer": "—",
+          "status": "待审批",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织全国文化创意企业申报金融支持专项（2026 年第 1 批）的通知",
+          "members": "1,276",
+          "claimer": "—",
+          "status": "待审批",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "label": "已通过",
+      "badge": 4,
+      "renderedRows": 4,
+      "shot": "docs/checks/shots/tab-approved.png",
+      "rows": [
+        {
+          "title": "关于组织雁栖园区智能制造企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "2,242",
+          "claimer": "—",
+          "status": "已通过",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省现代农业企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "1,495",
+          "claimer": "—",
+          "status": "已通过",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织白鹭湾园区智能制造企业申报税收优惠专项（2026 年第 4 批）的通知",
+          "members": "1,486",
+          "claimer": "—",
+          "status": "已通过",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省现代农业企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "2,400",
+          "claimer": "—",
+          "status": "已通过",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "status": "published",
+      "label": "已发布",
+      "badge": 26,
+      "renderedRows": 20,
+      "shot": "docs/checks/shots/tab-published.png",
+      "rows": [
+        {
+          "title": "关于组织江东省文化创意企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "400",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "1,188",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织雁栖园区数字商贸企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "552",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织白鹭湾园区数字商贸企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "1,021",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区数字商贸企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "1,591",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "804",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "2,215",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区数字商贸企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "2,126",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "150",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省文化创意企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "1,118",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "935",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "2,035",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织雁栖园区数字商贸企业申报绿色低碳专项（2026 年第 4 批）的通知",
+          "members": "749",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省文化创意企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "313",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区数字商贸企业申报税收优惠专项（2026 年第 4 批）的通知",
+          "members": "994",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区数字商贸企业申报税收优惠专项（2026 年第 4 批）的通知",
+          "members": "2,322",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区数字商贸企业申报绿色低碳专项（2026 年第 4 批）的通知",
+          "members": "2,348",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省文化创意企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "1,660",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省文化创意企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "2,268",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省文化创意企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "1,336",
+          "claimer": "—",
+          "status": "已发布",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "status": "expired",
+      "label": "已过期",
+      "badge": 3,
+      "renderedRows": 3,
+      "shot": "docs/checks/shots/tab-expired.png",
+      "rows": [
+        {
+          "title": "关于组织岭南省智能制造企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "2,127",
+          "claimer": "—",
+          "status": "已过期",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省智能制造企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "824",
+          "claimer": "—",
+          "status": "已过期",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织雁栖园区现代农业企业申报绿色低碳专项（2026 年第 4 批）的通知",
+          "members": "2,225",
+          "claimer": "—",
+          "status": "已过期",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "status": "failed",
+      "label": "加工失败",
+      "badge": 4,
+      "renderedRows": 4,
+      "shot": "docs/checks/shots/tab-failed.png",
+      "rows": [
+        {
+          "title": "关于组织澄江市现代农业企业申报产业扶持专项（2026 年第 3 批）的通知",
+          "members": "120",
+          "claimer": "—",
+          "status": "加工失败",
+          "discardReason": "",
+          "failedStep": "失败步骤：会员匹配",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织全国智能制造企业申报产业扶持专项（2026 年第 1 批）的通知",
+          "members": "729",
+          "claimer": "—",
+          "status": "加工失败",
+          "discardReason": "",
+          "failedStep": "失败步骤：正文抽取",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织全国智能制造企业申报金融支持专项（2026 年第 1 批）的通知",
+          "members": "562",
+          "claimer": "—",
+          "status": "加工失败",
+          "discardReason": "",
+          "failedStep": "失败步骤：去重合并",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澄江市现代农业企业申报人才引进专项（2026 年第 3 批）的通知",
+          "members": "1,010",
+          "claimer": "—",
+          "status": "加工失败",
+          "discardReason": "",
+          "failedStep": "失败步骤：字段补全",
+          "claimDisabled": null,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "status": "discarded",
+      "label": "已丢弃",
+      "badge": 6,
+      "renderedRows": 6,
+      "shot": "docs/checks/shots/tab-discarded.png",
+      "rows": [
+        {
+          "title": "关于组织全国数字商贸企业申报产业扶持专项（2026 年第 1 批）的通知",
+          "members": "2,042",
+          "claimer": "—",
+          "status": "已丢弃无原文链接",
+          "discardReason": "无原文链接",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澄江市文化创意企业申报产业扶持专项（2026 年第 3 批）的通知",
+          "members": "678",
+          "claimer": "—",
+          "status": "已丢弃主机不符",
+          "discardReason": "主机不符",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织南岭市文化创意企业申报人才引进专项（2026 年第 3 批）的通知",
+          "members": "1,986",
+          "claimer": "—",
+          "status": "已丢弃其他原因",
+          "discardReason": "其他原因",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织全国数字商贸企业申报金融支持专项（2026 年第 1 批）的通知",
+          "members": "2,172",
+          "claimer": "—",
+          "status": "已丢弃无原文链接",
+          "discardReason": "无原文链接",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织全国数字商贸企业申报人才引进专项（2026 年第 1 批）的通知",
+          "members": "1,140",
+          "claimer": "—",
+          "status": "已丢弃非文章页",
+          "discardReason": "非文章页",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澄江市文化创意企业申报金融支持专项（2026 年第 3 批）的通知",
+          "members": "71",
+          "claimer": "—",
+          "status": "已丢弃全文需登录或付费",
+          "discardReason": "全文需登录或付费",
+          "failedStep": "",
+          "claimDisabled": null,
+          "claimOwner": ""
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "claim-lock",
+      "lockedRows": 3,
+      "lockedWithOwner": 3,
+      "rows": [
+        {
+          "title": "关于组织澜川园区文化创意企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "2,263",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织岭南省数字商贸企业申报园区租金专项（2026 年第 2 批）的通知",
+          "members": "1,982",
+          "claimer": "分析员·沐",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": true,
+          "claimOwner": "已被 分析员·沐 领取"
+        },
+        {
+          "title": "关于组织白鹭湾园区文化创意企业申报园区租金专项（2026 年第 4 批）的通知",
+          "members": "1,958",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省数字商贸企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "273",
+          "claimer": "分析员·岩",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": true,
+          "claimOwner": "已被 分析员·岩 领取"
+        },
+        {
+          "title": "关于组织岭南省数字商贸企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "2,282",
+          "claimer": "分析员·岚",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": "你正在核对"
+        },
+        {
+          "title": "关于组织雁栖园区文化创意企业申报绿色低碳专项（2026 年第 4 批）的通知",
+          "members": "200",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织澜川园区文化创意企业申报税收优惠专项（2026 年第 4 批）的通知",
+          "members": "1,822",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        },
+        {
+          "title": "关于组织江东省数字商贸企业申报税收优惠专项（2026 年第 2 批）的通知",
+          "members": "1,450",
+          "claimer": "分析员·岑",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": true,
+          "claimOwner": "已被 分析员·岑 领取"
+        },
+        {
+          "title": "关于组织江东省数字商贸企业申报绿色低碳专项（2026 年第 2 批）的通知",
+          "members": "1,917",
+          "claimer": "—",
+          "status": "待核对",
+          "discardReason": "",
+          "failedStep": "",
+          "claimDisabled": false,
+          "claimOwner": ""
+        }
+      ]
+    },
+    {
+      "name": "discard-reasons",
+      "rows": 6,
+      "withChinese": 6,
+      "withLatinCode": 0
+    }
+  ],
+  "consoleErrors": []
+}
