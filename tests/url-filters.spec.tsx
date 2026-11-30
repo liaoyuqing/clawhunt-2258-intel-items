@@ -9,9 +9,11 @@ import {
   clickTab,
   currentSearch,
   filterItemsByUrl,
+  itemsByStatus,
   keywordInput,
   pickOption,
   renderPage,
+  resultMeta,
   searchParams,
   selectValue,
 } from './helpers';
@@ -21,6 +23,25 @@ const BASE = '/workbench/intel/items?status=pending_check';
 beforeEach(() => {
   resetIntelStore();
 });
+
+/**
+ * Pick a keyword that occurs in one pending_check summary but in no title at all.
+ * Derived from the fixture instead of hard-coded so the case stays honest if mock data changes.
+ */
+function findSummaryOnlyNeedle(): { item: (typeof MOCK_ITEMS)[number]; needle: string } {
+  const titles = MOCK_ITEMS.map((item) => item.title.toLowerCase());
+  for (const item of itemsByStatus('pending_check')) {
+    const segments = item.summary
+      .split(/[，。；：、（）()【】「」\s/]+/)
+      .map((segment) => segment.trim())
+      .filter((segment) => segment.length >= 4);
+    for (const segment of segments) {
+      const needle = segment.toLowerCase();
+      if (!titles.some((title) => title.includes(needle))) return { item, needle: segment };
+    }
+  }
+  throw new Error('mock data has no summary-only keyword candidate');
+}
 
 describe('AC3 筛选条件写入 URL 并在刷新后保持', () => {
   it('4 个筛选控件写入 URL，参数名与值精确', async () => {
@@ -82,6 +103,32 @@ describe('AC3 筛选条件写入 URL 并在刷新后保持', () => {
     for (const row of bodyRows()) {
       expect((row.textContent ?? '').includes('智能制造')).toBe(true);
     }
+  });
+
+  it('关键词只出现在摘要中时同样命中，且没有任何标题含该词', async () => {
+    const user = userEvent.setup();
+    const { item, needle } = findSummaryOnlyNeedle();
+    renderPage(BASE);
+
+    await user.type(keywordInput(), needle);
+    await waitFor(() => expect(searchParams().get('q')).toBe(needle));
+
+    const meta = resultMeta().textContent ?? '';
+    const matched = Number(/命中 (\d+) 条/.exec(meta)?.[1] ?? '0');
+    expect(matched).toBeGreaterThan(0);
+
+    const rows = bodyRows();
+    const titles = rows.map((row) =>
+      (row.querySelector('[data-testid^="title-"]')?.textContent ?? '').trim(),
+    );
+    // 命中的这一条确实在结果里
+    expect(titles).toContain(item.title);
+    // 关键断言：没有任何一行的标题包含关键词，命中只能来自摘要
+    for (const title of titles) {
+      expect(title.toLowerCase().includes(needle.toLowerCase())).toBe(false);
+    }
+    // 反向对照：该条摘要本身包含关键词
+    expect(item.summary.toLowerCase()).toContain(needle.toLowerCase());
   });
 
   it('切换分栏时 URL 的 status 同步变化，页码回到 1', async () => {

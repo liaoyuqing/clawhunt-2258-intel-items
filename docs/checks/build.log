@@ -7,17 +7,6 @@ computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.31 kB
 dist/assets/index-B7P_Abw1.css  222.58 kB │ gzip:  24.09 kB
 dist/assets/index-C0WiDZ0o.js   830.21 kB │ gzip: 247.57 kB
-node.exe : 
-At line:1 char:1
-+ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
-anualchunks
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 31.63s
+✓ built in 28.13s
+
 EXIT=0

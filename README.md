@@ -30,7 +30,7 @@
 npm install
 npm run dev          # 开发服务器，端口 5188
 npm run typecheck    # tsc --noEmit
-npm test             # vitest run，6 个测试文件 30 条用例
+npm test             # vitest run，6 个测试文件 31 条用例
 npm run build        # 生产构建到 dist/
 npm run preview      # 预览构建产物，端口 4318
 ```
@@ -41,7 +41,7 @@ npm run preview      # 预览构建产物，端口 4318
 
 ```text
 Test Files  6 passed (6)
-     Tests  30 passed (30)
+     Tests  31 passed (31)
 ```
 
 ## 截图与机读证据（docs/checks）
@@ -50,11 +50,9 @@ Test Files  6 passed (6)
 
 ```bash
 npm run build
-npm run preview                       # 另开一个终端
-# 预览服务会打印本地地址，把它作为 BASE_URL 传给脚本
-$env:BASE_URL='<preview address>'
-npm run shots                         # 写 docs/checks/shots/*.png 与 ac-states.log
-npm run verify:shots                  # 校验 PNG 签名、尺寸、文件数
+npm run shots        # 不需要环境变量：脚本自己拉起 vite preview（127.0.0.1:4318），
+                     # 轮询就绪后截图，结束时关闭子进程；已有服务时可用 BASE_URL=<地址> 复用
+npm run verify:shots # 校验 PNG 签名、尺寸、文件数
 ```
 
 `docs/checks/` 内容：
@@ -62,7 +60,7 @@ npm run verify:shots                  # 校验 PNG 签名、尺寸、文件数
 | 文件 | 说明 |
 | --- | --- |
 | `shots/tab-pending-check.png` … `tab-discarded.png` | 7 个分栏各一张，含徽标数量与列表 |
-| `shots/claim-locked.png` | 待核对栏：3 条被他人领取（置灰 + 领取人），1 条本人领取 |
+| `shots/claim-locked.png` | 待核对栏表格特写：3 条被他人领取（置灰 + 领取人），1 条本人领取 |
 | `shots/discard-reasons.png` | 已丢弃栏：中文丢弃原因 |
 | `ac-states.log` | 机读日志，字段 `AC编号｜状态项｜期望值｜实测值｜证据文件` |
 | `shot-manifest.json` | 截图时从页面 DOM 读到的徽标数、行数、领取状态、丢弃原因 |
@@ -80,7 +78,7 @@ AC1｜分栏「待核对」徽标数量｜9｜9｜docs/checks/shots/tab-pending-
 | --- | --- | --- |
 | AC1 七个分栏各有截图、数量与 mock 一致 | `StatusTabs.tsx` + `countsByStatus()` | `tests/tabs-counts.spec.tsx`（5 条）；7 张 `shots/tab-*.png` |
 | AC2 已被他人领取置灰并显示领取人 | `ClaimButton.tsx` 三态 | `tests/claim-lock.spec.tsx`（5 条）；`shots/claim-locked.png` |
-| AC3 筛选写入 URL、刷新保持 | `urlState.ts` + `useSearchParams` | `tests/url-filters.spec.tsx`（7 条） |
+| AC3 筛选写入 URL、刷新保持 | `urlState.ts` + `useSearchParams` | `tests/url-filters.spec.tsx`（8 条，含「关键词只出现在摘要中」的单独证明） |
 | AC4 已丢弃栏中文原因 | `DiscardReason.tsx` + `discardReasonLabel()` | `tests/discard-reason.spec.tsx`（4 条）；`shots/tab-discarded.png` |
 
 另有 `tests/deadline-7d.spec.tsx`（截止倒计时 7/8 天边界、已过期文案、高相关、千分位、排序）与

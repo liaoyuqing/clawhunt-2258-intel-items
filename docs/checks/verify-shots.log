@@ -5,7 +5,17 @@ OK tab-published.png 3000x4696 bytes=1354846
 OK tab-expired.png 3000x1900 bytes=306134
 OK tab-failed.png 3000x1900 bytes=379054
 OK tab-discarded.png 3000x2036 bytes=490104
-OK claim-locked.png 3000x2606 bytes=750431
+OK claim-locked.png 2716x1788 bytes=640757
 OK discard-reasons.png 3000x2036 bytes=490104
 PNG_COUNT 9 expected=9
 RESULT PASS
+
+### 本轮实跑（不设 BASE_URL，脚本自起 vite preview）
+SHOTS_COMMAND npm run shots
+SHOTS_EXIT 0
+SHOTS_ELAPSED_MS 16163
+PREVIEW_AUTOSTART http://127.0.0.1:4318 ready=818ms
+PREVIEW_STOPPED true
+CONSOLE_ERRORS 0
+VERIFY_COMMAND npm run verify:shots
+VERIFY_EXIT 0

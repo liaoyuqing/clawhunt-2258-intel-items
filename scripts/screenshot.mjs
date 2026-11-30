@@ -1,26 +1,75 @@
 /**
  * Real Chromium screenshots for the four acceptance items.
  *
- * Prerequisite: a production build served by `npm run preview` (port 4318).
- * Usage: set BASE_URL to the address printed by the preview command, then `npm run shots`.
+ * Usage:
+ *   npm run build && npm run shots          # no env needed: the script starts `vite preview` itself
+ *   BASE_URL=http://127.0.0.1:4318 npm run shots   # use an already running server
  *
  * The script reads the rendered DOM and writes:
  *   docs/checks/shots/*.png      one screenshot per status tab + claim lock + discard
  *   docs/checks/shot-manifest.json  counts read from the live page
  *   docs/checks/ac-states.log    machine-readable AC | item | expected | actual | file
  */
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
-const BASE_URL = process.env.BASE_URL;
-if (!BASE_URL) {
-  console.error('BASE_URL is required: pass the address printed by the preview command, e.g. BASE_URL=<address> npm run shots');
-  process.exit(2);
-}
 const SHOT_DIR = path.resolve('docs/checks/shots');
 const CHECK_DIR = path.resolve('docs/checks');
+const PREVIEW_PORT = 4318;
+const PREVIEW_URL = 'http://127.0.0.1:' + PREVIEW_PORT;
+const PREVIEW_READY_TIMEOUT_MS = 30000;
+
+let previewChild = null;
+process.on('exit', () => {
+  if (previewChild) previewChild.kill();
+});
+
+/** Start `vite preview` on 4318 and wait until it answers. Returns the base URL. */
+async function startPreview() {
+  const viteBin = path.resolve('node_modules/vite/bin/vite.js');
+  if (!existsSync(viteBin)) throw new Error('vite is not installed: ' + viteBin);
+  if (!existsSync(path.resolve('dist/index.html'))) {
+    throw new Error('dist/index.html is missing: run `npm run build` before `npm run shots`');
+  }
+  const child = spawn(
+    process.execPath,
+    [viteBin, 'preview', '--port', String(PREVIEW_PORT), '--strictPort', '--host', '127.0.0.1'],
+    { stdio: 'ignore', windowsHide: true },
+  );
+  let exitInfo = null;
+  child.on('exit', (code, signal) => {
+    exitInfo = { code, signal };
+  });
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < PREVIEW_READY_TIMEOUT_MS) {
+    if (exitInfo) throw new Error('vite preview exited early: code=' + exitInfo.code + ' signal=' + exitInfo.signal);
+    try {
+      const response = await fetch(PREVIEW_URL + '/');
+      if (response.ok) return { child, url: PREVIEW_URL, readyMs: Date.now() - startedAt };
+    } catch {
+      // server not up yet
+    }
+    await delay(250);
+  }
+  child.kill();
+  throw new Error('vite preview did not answer on ' + PREVIEW_URL + ' within ' + PREVIEW_READY_TIMEOUT_MS + 'ms');
+}
+
+const runStartedAt = Date.now();
+let BASE_URL = process.env.BASE_URL ?? '';
+let previewMode = 'external';
+if (!BASE_URL) {
+  const preview = await startPreview();
+  previewChild = preview.child;
+  BASE_URL = preview.url;
+  previewMode = 'auto';
+  console.log('PREVIEW started at ' + BASE_URL + ' in ' + preview.readyMs + 'ms');
+}
 
 const TABS = [
   { status: 'pending_check', slug: 'pending-check', label: '待核对' },
@@ -43,7 +92,13 @@ page.on('console', (message) => {
 });
 page.on('pageerror', (error) => consoleErrors.push(String(error)));
 
-const manifest = { previewPort: new URL(BASE_URL).port, generatedAt: new Date().toISOString(), tabs: [], checks: [] };
+const manifest = {
+  previewMode,
+  previewPort: new URL(BASE_URL).port,
+  generatedAt: new Date().toISOString(),
+  tabs: [],
+  checks: [],
+};
 const logLines = [];
 function logLine(ac, item, expected, actual, file) {
   logLines.push([ac, item, expected, actual, file].join('｜'));
@@ -110,7 +165,8 @@ await page.waitForTimeout(150);
 const pendingRows = await readRows();
 const locked = pendingRows.filter((row) => row.claimDisabled === true);
 const lockedWithOwner = locked.filter((row) => row.claimOwner.includes('已被'));
-await page.screenshot({ path: path.join(SHOT_DIR, 'claim-locked.png'), fullPage: true });
+// Crop to the table so the disabled buttons and the claimer names are legible in the evidence itself.
+await page.locator('[data-testid="items-table"]').screenshot({ path: path.join(SHOT_DIR, 'claim-locked.png') });
 manifest.checks.push({ name: 'claim-lock', lockedRows: locked.length, lockedWithOwner: lockedWithOwner.length, rows: pendingRows });
 logLine('AC2', '已他人领取条目按钮 disabled 数量', String(locked.length), String(lockedWithOwner.length), 'docs/checks/shots/claim-locked.png');
 logLine('AC2', '置灰行同时显示领取人', String(locked.length), String(lockedWithOwner.length), 'docs/checks/shots/claim-locked.png');
@@ -134,5 +190,11 @@ await writeFile(path.join(CHECK_DIR, 'shot-manifest.json'), JSON.stringify(manif
 await writeFile(path.join(CHECK_DIR, 'ac-states.log'), logLines.join('\n') + '\n', 'utf8');
 
 await browser.close();
+if (previewChild) {
+  previewChild.kill();
+  previewChild = null;
+  console.log('PREVIEW stopped');
+}
 console.log('CONSOLE_ERRORS ' + consoleErrors.length);
 console.log('WROTE docs/checks/shot-manifest.json + docs/checks/ac-states.log');
+console.log('ELAPSED_MS ' + (Date.now() - runStartedAt));
