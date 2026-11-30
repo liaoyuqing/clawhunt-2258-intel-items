@@ -2,30 +2,30 @@ $ npx vitest run
 
  RUN  v3.2.7 E:/AI接单/Clawhunt/delivery/work/2258/repo
 
- ✓ tests/discard-reason.spec.tsx (5 tests) 487ms
-   ✓ AC4 已丢弃栏显示中文丢弃原因 > 已丢弃栏每条都渲染中文原因，且不出现英文枚举原串  343ms
- ✓ tests/deadline-7d.spec.tsx (6 tests) 611ms
-   ✓ 截止倒计时与高相关标记 > 7 天倒计时的行带橙色样式，8 天的行不带  353ms
- ✓ tests/rerun.spec.tsx (3 tests) 1079ms
-   ✓ 加工失败栏与重跑 > 失败栏每条显示失败步骤与「重跑」按钮  335ms
-   ✓ 加工失败栏与重跑 > 点击重跑只调用一次，成功后该条离开失败栏，跨栏数量同步  480ms
- ✓ tests/claim-lock.spec.tsx (5 tests) 1493ms
-   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 已被他人领取的条目按钮置灰，并显示领取人姓名  362ms
-   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 未被领取的条目按钮可用，点击后变成「你正在核对」  499ms
-   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 并发领取冲突（409）时提示已被他人领取并刷新领取人  333ms
+ ✓ tests/logic.spec.ts (9 tests) 9ms
+ ✓ tests/discard-reason.spec.tsx (5 tests) 494ms
+   ✓ AC4 已丢弃栏显示中文丢弃原因 > 已丢弃栏每条都渲染中文原因，且不出现英文枚举原串  353ms
+ ✓ tests/deadline-7d.spec.tsx (6 tests) 671ms
+   ✓ 截止倒计时与高相关标记 > 7 天倒计时的行带橙色样式，8 天的行不带  376ms
+ ✓ tests/rerun.spec.tsx (3 tests) 1137ms
+   ✓ 加工失败栏与重跑 > 失败栏每条显示失败步骤与「重跑」按钮  341ms
+   ✓ 加工失败栏与重跑 > 点击重跑只调用一次，成功后该条离开失败栏，跨栏数量同步  497ms
+ ✓ tests/claim-lock.spec.tsx (5 tests) 1520ms
+   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 已被他人领取的条目按钮置灰，并显示领取人姓名  371ms
+   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 未被领取的条目按钮可用，点击后变成「你正在核对」  531ms
+   ✓ AC2 领取锁：被他人领取置灰并显示领取人 > 并发领取冲突（409）时提示已被他人领取并刷新领取人  302ms
  ✓ tests/tabs-counts.spec.tsx (5 tests) 2021ms
-   ✓ AC1 七个状态分栏与数量 > 渲染 7 个分栏，中文标签顺序固定  462ms
-   ✓ AC1 七个状态分栏与数量 > 逐栏切换后列表行数等于该栏数量（单页上限 20）  1016ms
- ✓ tests/url-filters.spec.tsx (8 tests) 4123ms
-   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 4 个筛选控件写入 URL，参数名与值精确  1176ms
-   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 刷新（重新挂载同一 URL）后筛选控件与结果一致  566ms
-   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 关键词检索标题与摘要，并写入 q 参数  385ms
-   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 关键词只出现在摘要中时同样命中，且没有任何标题含该词  1283ms
+   ✓ AC1 七个状态分栏与数量 > 渲染 7 个分栏，中文标签顺序固定  490ms
+   ✓ AC1 七个状态分栏与数量 > 逐栏切换后列表行数等于该栏数量（单页上限 20）  958ms
+ ✓ tests/url-filters.spec.tsx (8 tests) 3760ms
+   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 4 个筛选控件写入 URL，参数名与值精确  1142ms
+   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 刷新（重新挂载同一 URL）后筛选控件与结果一致  537ms
+   ✓ AC3 筛选条件写入 URL 并在刷新后保持 > 关键词只出现在摘要中时同样命中，且没有任何标题含该词  1157ms
 
- Test Files  6 passed (6)
-      Tests  32 passed (32)
-   Start at  23:43:34
-   Duration  28.03s (transform 8.78s, setup 2.24s, collect 111.38s, tests 9.81s, environment 6.72s, prepare 966ms)
+ Test Files  7 passed (7)
+      Tests  41 passed (41)
+   Start at  00:00:19
+   Duration  25.85s (transform 7.81s, setup 2.30s, collect 121.51s, tests 9.61s, environment 5.78s, prepare 1000ms)
 
 
 exit_code=0
