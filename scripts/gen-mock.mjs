@@ -90,7 +90,8 @@ const PLAN = [
     count: 6,
     deadlines: [5, 9, 12, 3, 16, 28],
     claims: [],
-    discardReasons: ['no_original_link', 'host_mismatch', 'not_article', 'paywalled', 'no_original_link', 'layout_changed'],
+    // Only legal DiscardReason values: the unknown-code fallback is covered by a constructed test case.
+    discardReasons: ['no_original_link', 'host_mismatch', 'not_article', 'paywalled', 'no_original_link', 'source_rotated'],
   },
 ];
 

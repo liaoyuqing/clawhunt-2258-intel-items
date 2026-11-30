@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { render } from '@testing-library/react';
 import { discardReasonLabel } from '@/lib/status';
-import { itemsByStatus, renderPage, rowText, tableText } from './helpers';
+import type { DiscardReason as DiscardReasonCode } from '@/lib/types';
+import { DiscardReason } from '@/pages/workbench/intel/items/DiscardReason';
+import { itemsByStatus, renderPage, tableText } from './helpers';
+
+const LEGAL_REASONS: DiscardReasonCode[] = [
+  'no_original_link',
+  'host_mismatch',
+  'not_article',
+  'paywalled',
+  'source_rotated',
+];
 
 const BASE = '/workbench/intel/items?status=discarded';
 
@@ -27,14 +38,30 @@ describe('AC4 已丢弃栏显示中文丢弃原因', () => {
     }
   });
 
-  it('未知丢弃原因显示「其他原因」而不是英文原码', () => {
-    renderPage(BASE);
-    const unknown = itemsByStatus('discarded').find((item) => item.discardReason === 'layout_changed')!;
-    expect(unknown).toBeTruthy();
-    expect(discardReasonLabel('layout_changed')).toBe('其他原因');
-    const text = rowText(unknown.id);
-    expect(text).toContain('其他原因');
-    expect(text.includes('layout_changed')).toBe(false);
+  it('mock 数据里 6 条已丢弃记录的原因都在合法枚举内', () => {
+    const reasons = itemsByStatus('discarded').map((item) => item.discardReason);
+    expect(reasons).toHaveLength(6);
+    for (const reason of reasons) {
+      expect(LEGAL_REASONS).toContain(reason as DiscardReasonCode);
+    }
+  });
+
+  it('未知丢弃原因兜底为「其他原因」，单元格不出现英文原码', () => {
+    // Constructed, not taken from the fixture: the fixture only carries legal enum values.
+    const sample = itemsByStatus('discarded')[0];
+    const bogus = {
+      ...sample,
+      discardReason: 'layout_changed' as unknown as DiscardReasonCode,
+    };
+    expect(LEGAL_REASONS).not.toContain(bogus.discardReason);
+
+    expect(discardReasonLabel(bogus.discardReason)).toBe('其他原因');
+
+    const { container } = render(<DiscardReason reason={bogus.discardReason} />);
+    const cell = container.querySelector('[data-testid="discard-reason"]') as HTMLElement;
+    expect(cell).toBeTruthy();
+    expect(cell.textContent).toBe('其他原因');
+    expect(cell.textContent?.includes('layout_changed')).toBe(false);
   });
 
   it('整张已丢弃列表正文里没有形如英文枚举的下划线长串', () => {

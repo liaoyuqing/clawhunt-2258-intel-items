@@ -36,4 +36,4 @@ AC1｜分栏「待核对」徽标数量｜9｜9｜docs/checks/shots/tab-pending-
 | `shots/tab-failed.png` | 加工失败 4 条，失败步骤 + 重跑 |
 | `shots/tab-discarded.png` | 已丢弃 6 条，中文丢弃原因 |
 | `shots/claim-locked.png` | 领取锁细节（与待核对页同屏） |
-| `shots/discard-reasons.png` | 丢弃原因细节（与已丢弃页同屏） |
+| `shots/discard-reasons.png` | 已丢弃表格特写：中文原因标签清晰可读 |

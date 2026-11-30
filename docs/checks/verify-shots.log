@@ -4,18 +4,19 @@ OK tab-approved.png 3000x1900 bytes=366218
 OK tab-published.png 3000x4696 bytes=1354846
 OK tab-expired.png 3000x1900 bytes=306134
 OK tab-failed.png 3000x1900 bytes=379054
-OK tab-discarded.png 3000x2036 bytes=490104
+OK tab-discarded.png 3000x2036 bytes=494533
 OK claim-locked.png 2716x1788 bytes=640757
-OK discard-reasons.png 3000x2036 bytes=490104
+OK discard-reasons.png 2716x1218 bytes=388851
 PNG_COUNT 9 expected=9
 RESULT PASS
 
-### 本轮实跑（不设 BASE_URL，脚本自起 vite preview）
+### 本轮实跑（不设 BASE_URL，脚本自起 vite preview；mock 已去掉非法枚举值）
 SHOTS_COMMAND npm run shots
 SHOTS_EXIT 0
-SHOTS_ELAPSED_MS 16163
-PREVIEW_AUTOSTART http://127.0.0.1:4318 ready=818ms
+SHOTS_ELAPSED_MS 14350
+PREVIEW_AUTOSTART http://127.0.0.1:4318 ready=555ms
 PREVIEW_STOPPED true
 CONSOLE_ERRORS 0
+PNG_SIZE_MIN 2716x1218
 VERIFY_COMMAND npm run verify:shots
 VERIFY_EXIT 0

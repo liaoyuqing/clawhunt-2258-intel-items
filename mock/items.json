@@ -1151,7 +1151,7 @@
     "status": "discarded",
     "claimedBy": null,
     "failedStep": null,
-    "discardReason": "layout_changed",
+    "discardReason": "source_rotated",
     "rerunCount": 0
   }
 ]

@@ -179,7 +179,8 @@ await page.waitForTimeout(150);
 const discardRows = await readRows();
 const withChinese = discardRows.filter((row) => /[\u4e00-\u9fa5]/.test(row.discardReason) && row.discardReason.length > 0);
 const withLatinCode = discardRows.filter((row) => /[a-z_]{6,}/.test(row.discardReason));
-await page.screenshot({ path: path.join(SHOT_DIR, 'discard-reasons.png'), fullPage: true });
+// Crop to the table as well, so this shot is a distinct close-up of the reason chips.
+await page.locator('[data-testid="items-table"]').screenshot({ path: path.join(SHOT_DIR, 'discard-reasons.png') });
 manifest.checks.push({ name: 'discard-reasons', rows: discardRows.length, withChinese: withChinese.length, withLatinCode: withLatinCode.length });
 logLine('AC4', '已丢弃条目显示中文原因数量', String(discardRows.length), String(withChinese.length), 'docs/checks/shots/discard-reasons.png');
 logLine('AC4', '原因列出现英文枚举的数量', '0', String(withLatinCode.length), 'docs/checks/shots/discard-reasons.png');

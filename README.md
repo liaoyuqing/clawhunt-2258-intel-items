@@ -15,7 +15,7 @@
   并发领取返回冲突时提示「已被他人领取」并刷新领取人。
 - **加工失败**：显示失败步骤与「重跑」按钮，重跑成功该条回到待核对栏，两栏数量同步变化。
 - **已丢弃**：显示中文丢弃原因（无原文链接、主机不符、非文章页、全文需登录或付费等），
-  未知枚举兜底为「其他原因」，英文枚举串不会出现在界面上。
+  未知枚举兜底为「其他原因」，英文枚举串不会出现在界面上；mock 数据只使用五个合法枚举值，未知值由测试运行时构造。
 
 ## 环境与依赖
 
@@ -30,7 +30,7 @@
 npm install
 npm run dev          # 开发服务器，端口 5188
 npm run typecheck    # tsc --noEmit
-npm test             # vitest run，6 个测试文件 31 条用例
+npm test             # vitest run，6 个测试文件 32 条用例
 npm run build        # 生产构建到 dist/
 npm run preview      # 预览构建产物，端口 4318
 ```
@@ -61,7 +61,7 @@ npm run verify:shots # 校验 PNG 签名、尺寸、文件数
 | --- | --- |
 | `shots/tab-pending-check.png` … `tab-discarded.png` | 7 个分栏各一张，含徽标数量与列表 |
 | `shots/claim-locked.png` | 待核对栏表格特写：3 条被他人领取（置灰 + 领取人），1 条本人领取 |
-| `shots/discard-reasons.png` | 已丢弃栏：中文丢弃原因 |
+| `shots/discard-reasons.png` | 已丢弃表格特写：中文原因标签清晰可读 |
 | `ac-states.log` | 机读日志，字段 `AC编号｜状态项｜期望值｜实测值｜证据文件` |
 | `shot-manifest.json` | 截图时从页面 DOM 读到的徽标数、行数、领取状态、丢弃原因 |
 | `test.log` / `typecheck.log` / `build.log` / `verify-shots.log` | 命令原始输出与退出码 |
@@ -79,7 +79,7 @@ AC1｜分栏「待核对」徽标数量｜9｜9｜docs/checks/shots/tab-pending-
 | AC1 七个分栏各有截图、数量与 mock 一致 | `StatusTabs.tsx` + `countsByStatus()` | `tests/tabs-counts.spec.tsx`（5 条）；7 张 `shots/tab-*.png` |
 | AC2 已被他人领取置灰并显示领取人 | `ClaimButton.tsx` 三态 | `tests/claim-lock.spec.tsx`（5 条）；`shots/claim-locked.png` |
 | AC3 筛选写入 URL、刷新保持 | `urlState.ts` + `useSearchParams` | `tests/url-filters.spec.tsx`（8 条，含「关键词只出现在摘要中」的单独证明） |
-| AC4 已丢弃栏中文原因 | `DiscardReason.tsx` + `discardReasonLabel()` | `tests/discard-reason.spec.tsx`（4 条）；`shots/tab-discarded.png` |
+| AC4 已丢弃栏中文原因 | `DiscardReason.tsx` + `discardReasonLabel()` | `tests/discard-reason.spec.tsx`（5 条，含「mock 原因全在合法枚举内」与运行时构造未知值的兜底）；`shots/tab-discarded.png`、`shots/discard-reasons.png` |
 
 另有 `tests/deadline-7d.spec.tsx`（截止倒计时 7/8 天边界、已过期文案、高相关、千分位、排序）与
 `tests/rerun.spec.tsx`（失败步骤、重跑、跨栏计数、防重复提交）。
@@ -132,7 +132,7 @@ src/pages/workbench/intel/items/
 src/lib/             类型、状态与原因字典、时钟、格式化
 src/api/intelApi.ts  mock 服务（对接点）
 mock/items.json      57 条虚构条目
-tests/               6 个测试文件 30 条用例
+tests/               6 个测试文件 32 条用例
 scripts/             mock 生成、截图、截图校验
 docs/checks/         截图与机读证据
 ```
